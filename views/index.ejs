@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>whatsapp chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h3>chats</h3>
+    <form method="get" action="/chats/new">
+        <button>new chat</button>
+    </form>
+    <div class="chat">
+    <%for(let chat of chats)  {%>
+        <div class="chats">
+            <p>From: <%= chat.from%></p>
+            <div class="msg">
+            <p>msg:<%= chat.msg%></p>
+            <form method="get" action="/chats/<%= chat._id %>/edit">
+                <button>edit</button>
+            </form>
+            <br><br>
+            <form method="post" action="/chats/<%= chat._id %>?_method=delete">
+                <button>delete</button>
+            </form>
+            </div>
+            <p>to: <%= chat.to%></p>
+        </div>
+        <hr>
+    <%}%>
+    </div>
+</body>
+</html>
